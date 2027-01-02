@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/uniforge_banner.svg" alt="UniForge 2.0 — Sovereign Autonomous Engineering Workbench" width="100%"/>
+<img src="assets/uniforge_banner.svg" alt="UniForge — Sovereign Autonomous Engineering Workbench" width="100%"/>
 
-*UniForge `v2.0.0` is a local-first autonomous engineering monorepo unifying task governance (`UniGov`), multi-tier codebase memory (`UniMemory`), Z3/Ed25519 verification (`UniVerify`), Linux Bubblewrap sandboxing (`UniExec`), inotify AST watching (`UniWatch`), surgical skill routing (`UniSkill`), UDS/SQLite mutex IPC (`UniBus`), specialist deliberation (`Councils`), automated code quality review (`UniReview`), Android/UI compilation (`UIDesigner`), and temporal evolution intelligence (`UniTIE`) under a single CLI and reactive mesh (`src/uniforge`).*
+*UniForge `v3.0.0` is a local-first autonomous engineering monorepo unifying task governance (`UniGov`), multi-tier codebase memory (`UniMemory`), Z3/Ed25519 verification (`UniVerify`), Linux Bubblewrap sandboxing (`UniExec`), inotify AST watching (`UniWatch`), surgical skill routing (`UniSkill`), UDS/SQLite mutex IPC (`UniBus`), specialist deliberation (`Councils`), automated code quality review (`UniReview`), Android/UI compilation (`UIDesigner`), and temporal evolution intelligence (`UniTIE`) under a single CLI and reactive mesh (`src/uniforge`).*
 
 </div>
 
 ---
 
-## Architecture Overview (`v2.0.0`)
+## Architecture Overview (`v3.0.0`)
 
 ```mermaid
 flowchart TD

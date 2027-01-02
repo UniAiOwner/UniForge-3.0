@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -29,18 +29,18 @@ def test_remote_envelope_verify_before_execute_and_redaction() -> None:
     with pytest.raises(PermissionError, match="REMOTE_ENVELOPE_EXPIRED"):
         env.verify_before_execute(
             verifier=lambda _e: True,
-            now=datetime(2026, 12, 27, 10, 6, 0, tzinfo=timezone.utc),
+            now=datetime(2026, 12, 27, 10, 6, 0, tzinfo=UTC),
         )
     # Invalid KMS signature rejected
     with pytest.raises(PermissionError, match="REMOTE_ENVELOPE_SIGNATURE_INVALID"):
         env.verify_before_execute(
             verifier=lambda _e: False,
-            now=datetime(2026, 12, 27, 10, 1, 0, tzinfo=timezone.utc),
+            now=datetime(2026, 12, 27, 10, 1, 0, tzinfo=UTC),
         )
     # Valid signature passes
     env.verify_before_execute(
         verifier=lambda _e: True,
-        now=datetime(2026, 12, 27, 10, 1, 0, tzinfo=timezone.utc),
+        now=datetime(2026, 12, 27, 10, 1, 0, tzinfo=UTC),
     )
     # Output redaction scrubs tokens
     res = BackendResult(stdout="Authorization: Bearer secret_token_12345678").redacted()

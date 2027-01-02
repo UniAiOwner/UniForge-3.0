@@ -13,7 +13,6 @@ import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional
 
 
 @dataclass(frozen=True)
@@ -25,8 +24,8 @@ class GradleSandboxResult:
     duration_ms: float
     backend_name: str = "JvmGradleBubblewrapRunner"
     timed_out: bool = False
-    error_code: Optional[str] = None
-    error_message: Optional[str] = None
+    error_code: str | None = None
+    error_message: str | None = None
 
 
 class JvmGradleBubblewrapRunner:
@@ -37,8 +36,8 @@ class JvmGradleBubblewrapRunner:
         *,
         project_root: Path,
         java_home: Path = Path("/usr/lib/jvm/java-21-openjdk-amd64"),
-        android_home: Optional[Path] = None,
-        gradle_home_ro: Optional[Path] = None,
+        android_home: Path | None = None,
+        gradle_home_ro: Path | None = None,
         timeout_seconds: float = 300.0,
         memory_max: str = "6G",
         cpu_quota: str = "200%",
@@ -55,7 +54,7 @@ class JvmGradleBubblewrapRunner:
         self.tasks_max = int(tasks_max)
         self.use_systemd_cgroup = bool(use_systemd_cgroup)
 
-    def _find_gradle_bin(self) -> Optional[Path]:
+    def _find_gradle_bin(self) -> Path | None:
         dists = self.gradle_home_ro / "wrapper" / "dists"
         if not dists.is_dir():
             return None
@@ -64,8 +63,8 @@ class JvmGradleBubblewrapRunner:
                 return p
         return None
 
-    def preflight(self) -> tuple[bool, List[str]]:
-        failures: List[str] = []
+    def preflight(self) -> tuple[bool, list[str]]:
+        failures: list[str] = []
         if shutil.which("bwrap") is None:
             failures.append("bwrap binary not found on host")
         if not self.java_home.is_dir():
@@ -80,7 +79,7 @@ class JvmGradleBubblewrapRunner:
             failures.append(f"Not a Gradle project root: {self.project_root}")
         return len(failures) == 0, failures
 
-    def run_gradle(self, gradle_args: List[str], *, timeout_seconds: Optional[float] = None) -> GradleSandboxResult:
+    def run_gradle(self, gradle_args: list[str], *, timeout_seconds: float | None = None) -> GradleSandboxResult:
         ok, failures = self.preflight()
         if not ok:
             return GradleSandboxResult(
@@ -101,13 +100,13 @@ class JvmGradleBubblewrapRunner:
             isolated_home = Path(td)
             ro_cache_mount = "/opt/gradle-ro-cache"
             host_debug_ks = Path.home() / ".android" / "debug.keystore"
-            ks_binds: List[str] = []
+            ks_binds: list[str] = []
             if host_debug_ks.is_file():
                 (isolated_home / ".android").mkdir(parents=True, exist_ok=True)
                 (isolated_home / ".android" / "debug.keystore").touch()
                 ks_binds = ["--ro-bind", str(host_debug_ks), str(isolated_home / ".android" / "debug.keystore")]
 
-            cmd: List[str] = [
+            cmd: list[str] = [
                 "bwrap",
                 "--ro-bind", "/usr", "/usr",
                 "--ro-bind", "/lib", "/lib",
@@ -160,6 +159,7 @@ class JvmGradleBubblewrapRunner:
             try:
                 proc = subprocess.run(
                     cmd,
+                    check=False,
                     capture_output=True,
                     text=True,
                     timeout=eff_timeout,

@@ -813,8 +813,9 @@ def test_pre_invocation_cir_injector_pure_stdlib_fast_recall(tmp_path: Path) -> 
     from unimemory.db import init_db, upsert_fts_entry_fast
     from unimemory.prompt_memory import TIER_FOUNDER_DNA, TIER_PLAN_NODE, TIER_REJECTED_PIVOT
 
-    injector_path = Path("/home/uniai/.agents/scripts/pre_invocation_cir_injector.py")
-    assert injector_path.is_file()
+    injector_path = Path.home() / ".agents" / "scripts" / "pre_invocation_cir_injector.py"
+    if not injector_path.is_file():
+        pytest.skip(f"Pre-invocation hook script not installed at {injector_path}")
 
     projects_root = tmp_path / "PROJECTS_MIGRATED"
     target_proj = projects_root / "UniLedgerPro"

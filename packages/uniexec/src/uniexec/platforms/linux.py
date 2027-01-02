@@ -302,7 +302,7 @@ class LinuxBubblewrapBackend:
                         HostRPCTransport(session, timeout_seconds=60.0).serve_connection(host_rpc)
                     except (OSError, TimeoutError):
                         return
-                    except BaseException as exc:  # fail closed on gateway failure
+                    except BaseException as exc:  # noqa: BLE001 - fail closed on gateway failure
                         rpc_errors.append(exc)
 
                 rpc_thread = threading.Thread(target=serve_rpc, name="uniexec-rpc", daemon=True)

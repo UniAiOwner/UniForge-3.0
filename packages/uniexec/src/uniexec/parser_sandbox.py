@@ -102,6 +102,7 @@ def run_isolated_parser(
     try:
         proc = subprocess.run(
             cmd,
+            check=False,
             input=source_bytes,
             capture_output=True,
             timeout=timeout_sec,

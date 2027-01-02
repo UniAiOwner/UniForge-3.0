@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
-from typing import Callable, Protocol
+from datetime import UTC, datetime
+from typing import Protocol
 
 from uniexec.models import ExecutionRequest
 
@@ -34,7 +35,7 @@ class BackendResult:
     value: object | None = None
     duration_ms: float = 0.0
 
-    def redacted(self) -> "BackendResult":
+    def redacted(self) -> BackendResult:
         """Return a copy with stdout/stderr scrubbed of credentials/tokens."""
         return BackendResult(
             stdout=_redact_output(self.stdout),
@@ -80,14 +81,14 @@ class RemoteTaskEnvelope:
     def verify_before_execute(
         self,
         *,
-        verifier: Callable[["RemoteTaskEnvelope"], bool],
+        verifier: Callable[[RemoteTaskEnvelope], bool],
         now: datetime | None = None,
     ) -> None:
         """Fail closed if TTL expired or cryptographic KMS verification returns False."""
-        current = now or datetime.now(timezone.utc)
+        current = now or datetime.now(UTC)
         exp = datetime.fromisoformat(self.expires_at)
         if exp.tzinfo is None:
-            exp = exp.replace(tzinfo=timezone.utc)
+            exp = exp.replace(tzinfo=UTC)
         if current >= exp:
             raise PermissionError("REMOTE_ENVELOPE_EXPIRED")
         if not verifier(self):

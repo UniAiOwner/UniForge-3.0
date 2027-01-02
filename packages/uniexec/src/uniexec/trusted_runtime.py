@@ -331,7 +331,7 @@ def verify_trusted_runtime(
             check=True,
         )
         live_ver = json.loads(probe.stdout)
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - probe failure must fail closed
         return RuntimeVerificationResult(
             valid=False,
             classification="INCOMPLETE",

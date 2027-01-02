@@ -1,5 +1,6 @@
 """Scoped, symlink-safe workspace I/O gateway for capability-gated host actions."""
 from __future__ import annotations
+
 import logging
 import os
 import secrets
@@ -11,6 +12,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
+
 from uniexec.broker import Arguments, HostAction
 
 logger = logging.getLogger(__name__)

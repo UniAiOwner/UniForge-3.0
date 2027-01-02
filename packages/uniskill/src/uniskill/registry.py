@@ -190,6 +190,8 @@ def index_all_skills(
 
 def get_skill(name: str, db_path: Path = DEFAULT_DB_PATH) -> Optional[Dict[str, Any]]:
     """Retrieves a single skill record by name."""
+    if not Path(db_path).is_file():
+        return None
     conn = sqlite3.connect(db_path)
     _ensure_catalog_columns(conn)
     conn.row_factory = sqlite3.Row
@@ -204,6 +206,8 @@ def get_skill(name: str, db_path: Path = DEFAULT_DB_PATH) -> Optional[Dict[str, 
 
 def list_skills(category: Optional[str] = None, db_path: Path = DEFAULT_DB_PATH) -> List[Dict[str, Any]]:
     """Lists skills, optionally filtered by domain category."""
+    if not Path(db_path).is_file():
+        return []
     conn = sqlite3.connect(db_path)
     _ensure_catalog_columns(conn)
     conn.row_factory = sqlite3.Row

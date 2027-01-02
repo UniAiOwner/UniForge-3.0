@@ -38,7 +38,7 @@ jobs:
               pkg_args+=(-e "$pkg")
             fi
           done
-          python -m pip install "${pkg_args[@]}" -e ".[all]" pytest ruff
+          python -m pip install "${pkg_args[@]}" -e ".[all]" pytest hypothesis ruff
 
       - name: Architecture & Dependency DAG Gate
         run: |

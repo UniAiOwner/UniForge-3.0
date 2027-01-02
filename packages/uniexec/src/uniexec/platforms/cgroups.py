@@ -1,5 +1,6 @@
 """Fail-closed cgroup v2 workload resource controller."""
 from __future__ import annotations
+
 import errno
 import logging
 import math

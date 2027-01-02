@@ -1,5 +1,6 @@
 """Development and durable tamper-evident audit sinks."""
 from __future__ import annotations
+
 import contextlib
 import hashlib
 import hmac
@@ -10,11 +11,13 @@ import re
 import sqlite3
 import sys
 import tempfile
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from threading import Lock
-from typing import Any, Iterator, Protocol
+from typing import Any, Protocol
 from uuid import uuid4
+
 from uniexec.models import AuditRecord
 
 if sys.platform != "win32":

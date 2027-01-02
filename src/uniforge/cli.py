@@ -75,7 +75,7 @@ def activate_cmd(
     project_path: Optional[str] = typer.Argument(
         ".", help="Target project root directory path (default: current directory)"
     ),
-    timeout: float = typer.Option(5.0, "--timeout", help="Bounded timeout (seconds) for runtime pillar scans"),
+    timeout: float = typer.Option(30.0, "--timeout", help="Bounded timeout (seconds) for runtime pillar scans"),
     json_out: bool = typer.Option(False, "--json", help="Emit structured JSON activation status"),
 ) -> None:
     """1-Phrase Autonomous Activation: Introspects workspace, activates UniGov, UniMemory, UniVerify, and UniWatch."""
